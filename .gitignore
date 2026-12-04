@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Never commit local secrets or environments
+.env.*
+!.env.example
+*.key
+*.pem
+.venv/
+*.py[cod]
+.DS_Store
+# Local runtime logs and generated predictions (keep folder via .gitkeep)
+logs/*.json
+logs/*.jsonl
+outputs/*.json
+outputs/*.jsonl
