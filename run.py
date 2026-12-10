@@ -84,7 +84,7 @@ def main(argv=None):
                 raise ValueError("SCIAUDIT_CONTEXT_BYTES must be positive")
             predict_one = partial(predict, client=client, max_context_bytes=budget)
         else:
-            predict_one = partial(run_agent, self_check=self_check, client=client)
+            predict_one = partial(run_agent, self_check=partial(self_check, client=client), client=client)
         args.log.parent.mkdir(parents=True, exist_ok=True)
         logging.basicConfig(filename=args.log, encoding="utf-8", level=logging.INFO,
                             format="%(asctime)s %(levelname)s %(name)s %(message)s")
