@@ -8,10 +8,11 @@ from collections import Counter
 from pathlib import Path
 from statistics import mean
 
+from scripts.check_submission import check as check_submission
 from scripts.experiment import sha256
-from scripts.io_helpers import input_index
+from scripts.io_helpers import input_index, read_rows
 from scripts.run_robustness import TRANSFORMATIONS, validate_variants
-from scripts.score import LABELS, verdict_metrics
+from scripts.score import LABELS, correction_summary, evaluate, verdict_metrics
 from scripts.summarize_experiment import read_jsonl, index, summarize
 from src.validation import validate_prediction
 
@@ -197,6 +198,111 @@ def robustness_report(main_dir, run_dir, variant_dir):
             'groups': groups}, cases
 
 
+def final_scores(predictions, gold):
+    report = evaluate(predictions, gold)
+    verdict = report['verdict']
+    for metric in ('precision', 'recall'):
+        verdict[f'macro_{metric}_four_classes'] = mean(row[metric] or 0 for row in verdict['per_class'].values())
+    evidence = report['evidence']
+    pairs = [(set(row['predicted_eids']), set(row['gold_eids'])) for row in report['cases']]
+    overlaps = [evidence_overlap([pair]) for pair in pairs]
+    evidence['macro_by_claim'] = {}
+    for metric in ('precision', 'recall', 'f1'):
+        values = [row[metric] for row in overlaps if row[metric] is not None]
+        evidence['macro_by_claim'][metric] = {'value': mean_or_none(values), 'n': len(values)}
+    matched = sum(predicted == reference for predicted, reference in pairs)
+    evidence['exact_match'] = {'count': matched, 'rate': divide(matched, len(pairs))}
+    return report
+
+
+def correction_log_disagreements(corrected, raw):
+    disagreements = []
+    for key, row in corrected.items():
+        original = raw[key]
+        expected = set()
+        if row['verdict'] != original['verdict']:
+            expected.add(f'verdict: {original["verdict"]} -> {row["verdict"]}')
+        before, after = original['predicted_eids'], row['supporting_eids']
+        if set(before) != set(after):
+            expected.add(f'supporting_eids: {",".join(before) or "none"} -> {",".join(after) or "none"}')
+        if expected != set(row['changes_from_raw']):
+            disagreements.append({'instance_id': key, 'expected': sorted(expected), 'recorded': row['changes_from_raw']})
+    return disagreements
+
+
+def final_robustness(robust, cases, gold):
+    groups = {}
+    for kind, stability in robust['groups'].items():
+        paired = [row for row in cases if row['transformation'] == kind and row['variant_verdict'] is not None]
+
+        def score(stage):
+            predictions = {row['source_instance_id']: {'verdict': row[f'{stage}_verdict'],
+                           'predicted_eids': row[f'{stage}_bids']} for row in paired}
+            return final_scores(predictions, {key: gold[key] for key in predictions})
+
+        original, variant = score('original'), score('variant')
+        groups[kind] = {'paired': len(paired), 'verdict_same': stability['verdict_same'],
+                        'evidence_same': stability['evidence_same'],
+                        'human_checked': sum(row['semantic_equivalence_checked'] for row in paired),
+                        'original': original, 'variant': variant,
+                        'accuracy_delta': variant['verdict']['accuracy'] - original['verdict']['accuracy'],
+                        'evidence_micro_f1_delta': (variant['evidence']['f1'] - original['evidence']['f1']
+                            if variant['evidence']['f1'] is not None and original['evidence']['f1'] is not None else None)}
+    return groups
+
+
+def final_reference_report(cases, robust, robust_cases):
+    submission = INPUTS.parent
+    validation = check_submission(submission)
+    if not validation['ok']:
+        raise ValueError('\n'.join(validation['issues']))
+    human = {method: read_rows(submission / f'{method}.jsonl') for method in
+             ('manual', 'llm_corrected', 'agent_corrected', 'final_annotations', 'reviews')}
+    gold = human['final_annotations']
+    inputs = read_rows(INPUTS)
+    paper_ids = sorted({row['paper_id'] for row in inputs.values()})
+    groups = {paper: [key for key, row in inputs.items() if row['paper_id'] == paper] for paper in paper_ids}
+    groups = {'all': list(inputs), **groups}
+    output = {'reference': (submission / 'final_annotations.jsonl').as_posix(),
+              'annotation_sha256': {method: sha256((submission / f'{method}.jsonl').read_bytes()) for method in human},
+              'human_time_provenance': 'retrospective estimates by participants; no timer',
+              'mean_minutes': {}, 'metrics': {}}
+    output['review_checks'] = {
+        'manual_without_draft_status': [key for key, row in human['manual'].items() if row['review_status'] != 'draft'],
+        'reviews_with_initial_disagreement': [key for key, row in human['reviews'].items() if not row['agreed']],
+        'final_differs_from_manual_verdict': [key for key, row in gold.items() if row['verdict'] != human['manual'][key]['verdict']],
+        'final_differs_from_manual_evidence': [key for key, row in gold.items()
+                                              if set(row['supporting_eids']) != set(human['manual'][key]['supporting_eids'])],
+        'final_differs_from_structured_review_suggestion': [key for key, row in human['reviews'].items()
+            if ('suggested_verdict' in row and row['suggested_verdict'] != gold[key]['verdict'])
+            or ('suggested_eids' in row and set(row['suggested_eids']) != set(gold[key]['supporting_eids']))],
+    }
+    for method in ('llm', 'agent'):
+        raw = read_rows(submission / f'{method}_raw.jsonl')
+        corrected = human[f'{method}_corrected']
+        by_paper = {}
+        for group, keys in groups.items():
+            rows = {key: raw[key] for key in keys}
+            report = final_scores(rows, {key: gold[key] for key in keys})
+            if group != 'all':
+                del report['cases']
+            times = [corrected[key]['human_minutes'] for key in keys]
+            report['human_corrections'] = {**correction_summary({key: corrected[key] for key in keys}, rows),
+                                          'min_human_minutes': min(times), 'max_human_minutes': max(times)}
+            by_paper[group] = report
+        output['metrics'][method] = {'by_paper': by_paper, 'correction_log_disagreements': correction_log_disagreements(corrected, raw)}
+    for method in ('manual', 'llm_corrected', 'agent_corrected', 'final_annotations'):
+        output['mean_minutes'][method] = {group: mean(human[method][key]['human_minutes'] for key in keys)
+                                          for group, keys in groups.items()}
+    means = output['mean_minutes']
+    baseline, agent = means['llm_corrected']['all'], means['agent_corrected']['all']
+    output['estimated_relative_review_time_reduction'] = divide(baseline - agent, baseline)
+    output['self_check'] = transitions(cases, {key: row['verdict'] for key, row in gold.items()})
+    if robust is not None:
+        output['robustness'] = final_robustness(robust, robust_cases, gold)
+    return output
+
+
 def write_table(path, rows):
     keys = list(dict.fromkeys(k for row in rows for k in row))
     with path.open('w', encoding='utf-8-sig', newline='') as file:
@@ -256,6 +362,7 @@ def cli():
     p.add_argument('--variants', type=Path, default=Path('data/robustness'))
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--plots', action='store_true')
+    p.add_argument('--final-annotations', action='store_true', help='also score against the submitted human annotations')
     args = p.parse_args()
     try:
         main, cases = main_report(args.main_run)
@@ -266,6 +373,12 @@ def cli():
         if robust is not None:
             (args.output / 'robustness_metrics.json').write_text(json.dumps(robust, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             write_table(args.output / 'robustness_cases.csv', robust_cases)
+        if args.final_annotations:
+            if robust is not None and (args.robustness_run / 'agent_raw.jsonl').read_bytes() != (args.variants / 'predictions.jsonl').read_bytes():
+                raise ValueError('robustness predictions differ from the original run')
+            final = final_reference_report(cases, robust, robust_cases)
+            (args.output / 'final_annotations_metrics.json').write_text(
+                json.dumps(final, ensure_ascii=False, indent=2, allow_nan=False) + '\n', encoding='utf-8', newline='\n')
         if args.plots:
             plots(args.output, main, robust)
     except (OSError, KeyError, ValueError) as exc:

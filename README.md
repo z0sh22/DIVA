@@ -18,6 +18,17 @@ DIVA проверяет научные утверждения по полном�
 | `logs/`, `outputs/` | Архив сохранённых запусков и локальные результаты |
 | `reports/` | Отчёт, аудит источников, метрики, графики и вклад участников |
 
+Файлы сдачи в `data/submission/`:
+
+| Обязательные JSONL | Содержимое |
+| --- | --- |
+| [paper_sources.jsonl](data/submission/paper_sources.jsonl), [inputs.jsonl](data/submission/inputs.jsonl) | Три источника и 18 утверждений |
+| [manual.jsonl](data/submission/manual.jsonl), [reviews.jsonl](data/submission/reviews.jsonl), [final_annotations.jsonl](data/submission/final_annotations.jsonl) | Самостоятельная командная разметка, независимые проверки и итоговый эталон |
+| [llm_raw.jsonl](data/submission/llm_raw.jsonl), [llm_corrected.jsonl](data/submission/llm_corrected.jsonl) | 18 исходных ответов Gemini Baseline и их проверка |
+| [agent_raw.jsonl](data/submission/agent_raw.jsonl), [agent_corrected.jsonl](data/submission/agent_corrected.jsonl) | 18 исходных ответов DIVA и их проверка |
+
+`human_minutes` содержит ретроспективные приблизительные оценки участниц по памяти. Источник разметки и разногласия описаны в [основном отчёте](reports/report.md).
+
 ## Установка
 
 Команды выполняются из корня проекта в PowerShell. PyMuPDF нужен для восстановления строк HellaSwag-Pro по PDF, matplotlib — для построения графиков.
@@ -48,12 +59,12 @@ python scripts/validate.py --kind input --path data/submission/inputs.jsonl
 python scripts/validate.py --kind prediction --path data/submission/llm_raw.jsonl --inputs data/submission/inputs.jsonl
 python scripts/validate.py --kind prediction --path data/submission/agent_raw.jsonl --inputs data/submission/inputs.jsonl
 python scripts/validate.py --kind prediction --path data/robustness/predictions.jsonl --inputs data/robustness/inputs.jsonl
-python scripts/check_submission.py --data-dir data/submission --allow-incomplete
+python scripts/check_submission.py --data-dir data/submission
 python -m zipfile -e logs/DIVA_final_evidence.zip outputs/restored
-python -m scripts.final_analysis --main-run outputs/restored/outputs/experiments/2026-12-10-gemini --robustness-run outputs/restored/outputs/experiments/2026-12-10-gemini-robustness --output outputs/reproduced --plots
+python -m scripts.final_analysis --main-run outputs/restored/outputs/experiments/2026-12-10-gemini --robustness-run outputs/restored/outputs/experiments/2026-12-10-gemini-robustness --output outputs/reproduced --final-annotations --plots
 ```
 
-Пять человеческих JSONL остаются пустыми до независимой проверки и фактических исправлений. После заполнения [форм](data/review_templates/README.md) запустите `python scripts/check_submission.py --data-dir data/submission` без флага `--allow-incomplete`.
+Файл `outputs/reproduced/final_annotations_metrics.json` воспроизводит [итоговые метрики](reports/results/final_annotations_metrics.json), включая матрицы ошибок, результаты по статьям, правки, Self-check и сравнение преобразований с исходными метками. `main_metrics.json` сохраняет предварительные сравнения с черновиком и AI-аудитом.
 
 ## Новый запуск с API
 

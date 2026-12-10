@@ -1,0 +1,2734 @@
+{
+  "reference": "data/submission/final_annotations.jsonl",
+  "annotation_sha256": {
+    "manual": "bdfe4484a23ba582ba0c9218c7b4489342dd4924e440938187a1e31f9d3c11c1",
+    "llm_corrected": "1d785507b4125ca60a8b71f9bf2df97cc1e2e48415f8b70d972db5044271a9f7",
+    "agent_corrected": "553efc2a0a9e2aaa1ac2b300033c981d7006fdadd29b4acd876c65f043147ceb",
+    "final_annotations": "0da895cb5a165cb92f374e2808f0eb5f4536a8c1b49aa396489f419b414298f7",
+    "reviews": "c0b26883ab18e0e4fa66587c9d35830c842c23620a9d45fee6e4dca7e31def35"
+  },
+  "human_time_provenance": "retrospective estimates by participants; no timer",
+  "mean_minutes": {
+    "manual": {
+      "all": 21.333333333333332,
+      "alfarra24a": 18.666666666666668,
+      "hellaswag_pro": 20.0,
+      "rft_generalization": 25.333333333333332
+    },
+    "llm_corrected": {
+      "all": 11.36111111111111,
+      "alfarra24a": 9.25,
+      "hellaswag_pro": 11.166666666666666,
+      "rft_generalization": 13.666666666666666
+    },
+    "agent_corrected": {
+      "all": 7.444444444444445,
+      "alfarra24a": 5.5,
+      "hellaswag_pro": 6.666666666666667,
+      "rft_generalization": 10.166666666666666
+    },
+    "final_annotations": {
+      "all": 6.833333333333333,
+      "alfarra24a": 5.5,
+      "hellaswag_pro": 7.25,
+      "rft_generalization": 7.75
+    }
+  },
+  "metrics": {
+    "llm": {
+      "by_paper": {
+        "all": {
+          "n": 18,
+          "verdict": {
+            "accuracy": 0.4444444444444444,
+            "correct": 8,
+            "macro_f1_four_classes": 0.29166666666666663,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 12,
+                "precision": 0.7777777777777778,
+                "recall": 0.5833333333333334,
+                "f1": 0.6666666666666666,
+                "tp": 7,
+                "fp": 2,
+                "fn": 5
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "contradicted": {
+                "support": 3,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 3
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 6,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 7,
+                "overclaimed": 0,
+                "contradicted": 1,
+                "insufficient": 4
+              },
+              "overclaimed": {
+                "warranted": 1,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 2
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.3194444444444444,
+            "macro_recall_four_classes": 0.27083333333333337
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 7,
+            "fp": 10,
+            "fn": 23,
+            "precision": 0.4117647058823529,
+            "recall": 0.23333333333333334,
+            "f1": 0.2978723404255319,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.5,
+                "n": 12
+              },
+              "recall": {
+                "value": 0.2361111111111111,
+                "n": 18
+              },
+              "f1": {
+                "value": 0.2685185185185185,
+                "n": 18
+              }
+            },
+            "exact_match": {
+              "count": 2,
+              "rate": 0.1111111111111111
+            }
+          },
+          "cases": [
+            {
+              "instance_id": "alfarra24a_v3_01",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b050",
+                "b066"
+              ],
+              "predicted_eids": [
+                "b003"
+              ],
+              "evidence_tp": 0,
+              "evidence_fp": 1,
+              "evidence_fn": 2
+            },
+            {
+              "instance_id": "alfarra24a_v3_02",
+              "gold_verdict": "contradicted",
+              "predicted_verdict": "insufficient",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b050",
+                "b062"
+              ],
+              "predicted_eids": [],
+              "evidence_tp": 0,
+              "evidence_fp": 0,
+              "evidence_fn": 2
+            },
+            {
+              "instance_id": "alfarra24a_v3_03",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "contradicted",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b165",
+                "b166"
+              ],
+              "predicted_eids": [
+                "b060",
+                "b072",
+                "b158"
+              ],
+              "evidence_tp": 0,
+              "evidence_fp": 3,
+              "evidence_fn": 2
+            },
+            {
+              "instance_id": "alfarra24a_v3_04",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b077",
+                "b084"
+              ],
+              "predicted_eids": [
+                "b077"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "alfarra24a_v3_05",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b087",
+                "b089"
+              ],
+              "predicted_eids": [
+                "b089"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "alfarra24a_v3_06",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b092",
+                "b093"
+              ],
+              "predicted_eids": [
+                "b093"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_01",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "insufficient",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b0253"
+              ],
+              "predicted_eids": [],
+              "evidence_tp": 0,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_02",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "insufficient",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b0050"
+              ],
+              "predicted_eids": [],
+              "evidence_tp": 0,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_03",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0198",
+                "b0208"
+              ],
+              "predicted_eids": [
+                "b0514"
+              ],
+              "evidence_tp": 0,
+              "evidence_fp": 1,
+              "evidence_fn": 2
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_04",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0535"
+              ],
+              "predicted_eids": [
+                "b0535"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_05",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0050",
+                "b0080",
+                "b0088",
+                "b0165"
+              ],
+              "predicted_eids": [
+                "b0087",
+                "b0165"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 1,
+              "evidence_fn": 3
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_06",
+              "gold_verdict": "contradicted",
+              "predicted_verdict": "insufficient",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b0262",
+                "b0266"
+              ],
+              "predicted_eids": [],
+              "evidence_tp": 0,
+              "evidence_fp": 0,
+              "evidence_fn": 2
+            },
+            {
+              "instance_id": "rft_generalization_v1_01",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "insufficient",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b063"
+              ],
+              "predicted_eids": [],
+              "evidence_tp": 0,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "rft_generalization_v1_02",
+              "gold_verdict": "overclaimed",
+              "predicted_verdict": "overclaimed",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b064"
+              ],
+              "predicted_eids": [
+                "b025",
+                "b287"
+              ],
+              "evidence_tp": 0,
+              "evidence_fp": 2,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "rft_generalization_v1_03",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "insufficient",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b076"
+              ],
+              "predicted_eids": [],
+              "evidence_tp": 0,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "rft_generalization_v1_04",
+              "gold_verdict": "contradicted",
+              "predicted_verdict": "overclaimed",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b060",
+                "b078"
+              ],
+              "predicted_eids": [
+                "b025",
+                "b078"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 1,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "rft_generalization_v1_05",
+              "gold_verdict": "overclaimed",
+              "predicted_verdict": "warranted",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b286"
+              ],
+              "predicted_eids": [
+                "b025"
+              ],
+              "evidence_tp": 0,
+              "evidence_fp": 1,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "rft_generalization_v1_06",
+              "gold_verdict": "insufficient",
+              "predicted_verdict": "warranted",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b376"
+              ],
+              "predicted_eids": [
+                "b376"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            }
+          ],
+          "human_corrections": {
+            "n": 18,
+            "verdicts_corrected": 10,
+            "evidence_sets_corrected": 12,
+            "claims_corrected": 13,
+            "verdict_correction_rate": 0.5555555555555556,
+            "evidence_correction_rate": 0.6666666666666666,
+            "human_correction_rate": 0.7222222222222222,
+            "mean_human_minutes": 11.36111111111111,
+            "total_human_minutes": 204.5,
+            "min_human_minutes": 4.5,
+            "max_human_minutes": 21.0
+          }
+        },
+        "alfarra24a": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.6666666666666666,
+            "correct": 4,
+            "macro_f1_four_classes": 0.2222222222222222,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 4,
+                "overclaimed": 0,
+                "contradicted": 1,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 1
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.25,
+            "macro_recall_four_classes": 0.2
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 3,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.42857142857142855,
+            "recall": 0.25,
+            "f1": 0.3157894736842105,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.6,
+                "n": 5
+              },
+              "recall": {
+                "value": 0.25,
+                "n": 6
+              },
+              "f1": {
+                "value": 0.3333333333333333,
+                "n": 6
+              }
+            },
+            "exact_match": {
+              "count": 0,
+              "rate": 0.0
+            }
+          },
+          "human_corrections": {
+            "n": 6,
+            "verdicts_corrected": 2,
+            "evidence_sets_corrected": 3,
+            "claims_corrected": 3,
+            "verdict_correction_rate": 0.3333333333333333,
+            "evidence_correction_rate": 0.5,
+            "human_correction_rate": 0.5,
+            "mean_human_minutes": 9.25,
+            "total_human_minutes": 55.5,
+            "min_human_minutes": 4.5,
+            "max_human_minutes": 18.0
+          }
+        },
+        "hellaswag_pro": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.5,
+            "correct": 3,
+            "macro_f1_four_classes": 0.1875,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 5,
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1": 0.75,
+                "tp": 3,
+                "fp": 0,
+                "fn": 2
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 3,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 3,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 2
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 1
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.25,
+            "macro_recall_four_classes": 0.15
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 2,
+            "fp": 2,
+            "fn": 9,
+            "precision": 0.5,
+            "recall": 0.18181818181818182,
+            "f1": 0.26666666666666666,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.5,
+                "n": 3
+              },
+              "recall": {
+                "value": 0.20833333333333334,
+                "n": 6
+              },
+              "f1": {
+                "value": 0.2222222222222222,
+                "n": 6
+              }
+            },
+            "exact_match": {
+              "count": 1,
+              "rate": 0.16666666666666666
+            }
+          },
+          "human_corrections": {
+            "n": 6,
+            "verdicts_corrected": 3,
+            "evidence_sets_corrected": 4,
+            "claims_corrected": 4,
+            "verdict_correction_rate": 0.5,
+            "evidence_correction_rate": 0.6666666666666666,
+            "human_correction_rate": 0.6666666666666666,
+            "mean_human_minutes": 11.166666666666666,
+            "total_human_minutes": 67.0,
+            "min_human_minutes": 5.0,
+            "max_human_minutes": 19.5
+          }
+        },
+        "rft_generalization": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.16666666666666666,
+            "correct": 1,
+            "macro_f1_four_classes": 0.125,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 2
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 2
+              },
+              "overclaimed": {
+                "warranted": 1,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.125,
+            "macro_recall_four_classes": 0.125
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 2,
+            "fp": 4,
+            "fn": 5,
+            "precision": 0.3333333333333333,
+            "recall": 0.2857142857142857,
+            "f1": 0.3076923076923077,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.375,
+                "n": 4
+              },
+              "recall": {
+                "value": 0.25,
+                "n": 6
+              },
+              "f1": {
+                "value": 0.25,
+                "n": 6
+              }
+            },
+            "exact_match": {
+              "count": 1,
+              "rate": 0.16666666666666666
+            }
+          },
+          "human_corrections": {
+            "n": 6,
+            "verdicts_corrected": 5,
+            "evidence_sets_corrected": 5,
+            "claims_corrected": 6,
+            "verdict_correction_rate": 0.8333333333333334,
+            "evidence_correction_rate": 0.8333333333333334,
+            "human_correction_rate": 1.0,
+            "mean_human_minutes": 13.666666666666666,
+            "total_human_minutes": 82.0,
+            "min_human_minutes": 10.5,
+            "max_human_minutes": 21.0
+          }
+        }
+      },
+      "correction_log_disagreements": []
+    },
+    "agent": {
+      "by_paper": {
+        "all": {
+          "n": 18,
+          "verdict": {
+            "accuracy": 0.6111111111111112,
+            "correct": 11,
+            "macro_f1_four_classes": 0.21153846153846154,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 12,
+                "precision": 0.7857142857142857,
+                "recall": 0.9166666666666666,
+                "f1": 0.8461538461538461,
+                "tp": 11,
+                "fp": 3,
+                "fn": 1
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 4,
+                "fn": 2
+              },
+              "contradicted": {
+                "support": 3,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 3
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 11,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 3,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.19642857142857142,
+            "macro_recall_four_classes": 0.22916666666666666
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 25,
+            "fp": 6,
+            "fn": 5,
+            "precision": 0.8064516129032258,
+            "recall": 0.8333333333333334,
+            "f1": 0.819672131147541,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.8611111111111112,
+                "n": 18
+              },
+              "recall": {
+                "value": 0.8333333333333334,
+                "n": 18
+              },
+              "f1": {
+                "value": 0.8240740740740741,
+                "n": 18
+              }
+            },
+            "exact_match": {
+              "count": 11,
+              "rate": 0.6111111111111112
+            }
+          },
+          "cases": [
+            {
+              "instance_id": "alfarra24a_v3_01",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b050",
+                "b066"
+              ],
+              "predicted_eids": [
+                "b003",
+                "b050"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 1,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "alfarra24a_v3_02",
+              "gold_verdict": "contradicted",
+              "predicted_verdict": "overclaimed",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b050",
+                "b062"
+              ],
+              "predicted_eids": [
+                "b050",
+                "b062"
+              ],
+              "evidence_tp": 2,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "alfarra24a_v3_03",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b165",
+                "b166"
+              ],
+              "predicted_eids": [
+                "b165"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "alfarra24a_v3_04",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b077",
+                "b084"
+              ],
+              "predicted_eids": [
+                "b077"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "alfarra24a_v3_05",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b087",
+                "b089"
+              ],
+              "predicted_eids": [
+                "b087",
+                "b089"
+              ],
+              "evidence_tp": 2,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "alfarra24a_v3_06",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "overclaimed",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b092",
+                "b093"
+              ],
+              "predicted_eids": [
+                "b093"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_01",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0253"
+              ],
+              "predicted_eids": [
+                "b0253"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_02",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0050"
+              ],
+              "predicted_eids": [
+                "b0050"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_03",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0198",
+                "b0208"
+              ],
+              "predicted_eids": [
+                "b0198",
+                "b0208"
+              ],
+              "evidence_tp": 2,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_04",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0535"
+              ],
+              "predicted_eids": [
+                "b0519",
+                "b0520"
+              ],
+              "evidence_tp": 0,
+              "evidence_fp": 2,
+              "evidence_fn": 1
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_05",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b0050",
+                "b0080",
+                "b0088",
+                "b0165"
+              ],
+              "predicted_eids": [
+                "b0050",
+                "b0080",
+                "b0088",
+                "b0165"
+              ],
+              "evidence_tp": 4,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "hellaswag_pro_v1_06",
+              "gold_verdict": "contradicted",
+              "predicted_verdict": "overclaimed",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b0262",
+                "b0266"
+              ],
+              "predicted_eids": [
+                "b0262",
+                "b0266"
+              ],
+              "evidence_tp": 2,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "rft_generalization_v1_01",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b063"
+              ],
+              "predicted_eids": [
+                "b063"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "rft_generalization_v1_02",
+              "gold_verdict": "overclaimed",
+              "predicted_verdict": "warranted",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b064"
+              ],
+              "predicted_eids": [
+                "b064"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "rft_generalization_v1_03",
+              "gold_verdict": "warranted",
+              "predicted_verdict": "warranted",
+              "verdict_correct": true,
+              "gold_eids": [
+                "b076"
+              ],
+              "predicted_eids": [
+                "b076"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "rft_generalization_v1_04",
+              "gold_verdict": "contradicted",
+              "predicted_verdict": "overclaimed",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b060",
+                "b078"
+              ],
+              "predicted_eids": [
+                "b060",
+                "b077",
+                "b078",
+                "b240"
+              ],
+              "evidence_tp": 2,
+              "evidence_fp": 2,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "rft_generalization_v1_05",
+              "gold_verdict": "overclaimed",
+              "predicted_verdict": "warranted",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b286"
+              ],
+              "predicted_eids": [
+                "b005",
+                "b286"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 1,
+              "evidence_fn": 0
+            },
+            {
+              "instance_id": "rft_generalization_v1_06",
+              "gold_verdict": "insufficient",
+              "predicted_verdict": "warranted",
+              "verdict_correct": false,
+              "gold_eids": [
+                "b376"
+              ],
+              "predicted_eids": [
+                "b376"
+              ],
+              "evidence_tp": 1,
+              "evidence_fp": 0,
+              "evidence_fn": 0
+            }
+          ],
+          "human_corrections": {
+            "n": 18,
+            "verdicts_corrected": 7,
+            "evidence_sets_corrected": 1,
+            "claims_corrected": 8,
+            "verdict_correction_rate": 0.3888888888888889,
+            "evidence_correction_rate": 0.05555555555555555,
+            "human_correction_rate": 0.4444444444444444,
+            "mean_human_minutes": 7.444444444444445,
+            "total_human_minutes": 134.0,
+            "min_human_minutes": 4.0,
+            "max_human_minutes": 18.0
+          }
+        },
+        "alfarra24a": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.6666666666666666,
+            "correct": 4,
+            "macro_f1_four_classes": 0.2222222222222222,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 4,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.25,
+            "macro_recall_four_classes": 0.2
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 8,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.8888888888888888,
+            "recall": 0.6666666666666666,
+            "f1": 0.7619047619047619,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.9166666666666666,
+                "n": 6
+              },
+              "recall": {
+                "value": 0.6666666666666666,
+                "n": 6
+              },
+              "f1": {
+                "value": 0.75,
+                "n": 6
+              }
+            },
+            "exact_match": {
+              "count": 2,
+              "rate": 0.3333333333333333
+            }
+          },
+          "human_corrections": {
+            "n": 6,
+            "verdicts_corrected": 2,
+            "evidence_sets_corrected": 0,
+            "claims_corrected": 2,
+            "verdict_correction_rate": 0.3333333333333333,
+            "evidence_correction_rate": 0.0,
+            "human_correction_rate": 0.3333333333333333,
+            "mean_human_minutes": 5.5,
+            "total_human_minutes": 33.0,
+            "min_human_minutes": 4.0,
+            "max_human_minutes": 8.0
+          }
+        },
+        "hellaswag_pro": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.8333333333333334,
+            "correct": 5,
+            "macro_f1_four_classes": 0.25,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 5,
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0,
+                "tp": 5,
+                "fp": 0,
+                "fn": 0
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 5,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.25,
+            "macro_recall_four_classes": 0.25
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 10,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.8333333333333334,
+            "recall": 0.9090909090909091,
+            "f1": 0.8695652173913043,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.8333333333333334,
+                "n": 6
+              },
+              "recall": {
+                "value": 0.8333333333333334,
+                "n": 6
+              },
+              "f1": {
+                "value": 0.8333333333333334,
+                "n": 6
+              }
+            },
+            "exact_match": {
+              "count": 5,
+              "rate": 0.8333333333333334
+            }
+          },
+          "human_corrections": {
+            "n": 6,
+            "verdicts_corrected": 1,
+            "evidence_sets_corrected": 1,
+            "claims_corrected": 2,
+            "verdict_correction_rate": 0.16666666666666666,
+            "evidence_correction_rate": 0.16666666666666666,
+            "human_correction_rate": 0.3333333333333333,
+            "mean_human_minutes": 6.666666666666667,
+            "total_human_minutes": 40.0,
+            "min_human_minutes": 4.0,
+            "max_human_minutes": 13.5
+          }
+        },
+        "rft_generalization": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.3333333333333333,
+            "correct": 2,
+            "macro_f1_four_classes": 0.14285714285714285,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 2,
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.5714285714285714,
+                "tp": 2,
+                "fp": 3,
+                "fn": 0
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 2
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            },
+            "macro_precision_four_classes": 0.1,
+            "macro_recall_four_classes": 0.25
+          },
+          "evidence": {
+            "aggregation": "micro_by_bid",
+            "tp": 7,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+            "macro_by_claim": {
+              "precision": {
+                "value": 0.8333333333333334,
+                "n": 6
+              },
+              "recall": {
+                "value": 1.0,
+                "n": 6
+              },
+              "f1": {
+                "value": 0.8888888888888888,
+                "n": 6
+              }
+            },
+            "exact_match": {
+              "count": 4,
+              "rate": 0.6666666666666666
+            }
+          },
+          "human_corrections": {
+            "n": 6,
+            "verdicts_corrected": 4,
+            "evidence_sets_corrected": 0,
+            "claims_corrected": 4,
+            "verdict_correction_rate": 0.6666666666666666,
+            "evidence_correction_rate": 0.0,
+            "human_correction_rate": 0.6666666666666666,
+            "mean_human_minutes": 10.166666666666666,
+            "total_human_minutes": 61.0,
+            "min_human_minutes": 4.5,
+            "max_human_minutes": 18.0
+          }
+        }
+      },
+      "correction_log_disagreements": []
+    }
+  },
+  "review_checks": {
+    "manual_without_draft_status": [],
+    "reviews_with_initial_disagreement": [
+      "hellaswag_pro_v1_04"
+    ],
+    "final_differs_from_manual_verdict": [
+      "hellaswag_pro_v1_04"
+    ],
+    "final_differs_from_manual_evidence": [
+      "hellaswag_pro_v1_04",
+      "hellaswag_pro_v1_05"
+    ],
+    "final_differs_from_structured_review_suggestion": []
+  },
+  "estimated_relative_review_time_reduction": 0.34474327628361856,
+  "self_check": {
+    "categories": {
+      "towards_reference": 6,
+      "away_from_reference": 1,
+      "changed_still_nonmatching": 3,
+      "unchanged_matching": 5,
+      "unchanged_nonmatching": 3
+    },
+    "distribution_verification": {
+      "warranted": 11,
+      "overclaimed": 0,
+      "contradicted": 1,
+      "insufficient": 6
+    },
+    "distribution_self_check": {
+      "warranted": 14,
+      "overclaimed": 4,
+      "contradicted": 0,
+      "insufficient": 0
+    },
+    "cases": [
+      {
+        "instance_id": "hellaswag_pro_v1_01",
+        "before": "insufficient",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "towards_reference"
+      },
+      {
+        "instance_id": "hellaswag_pro_v1_02",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "unchanged_matching"
+      },
+      {
+        "instance_id": "hellaswag_pro_v1_03",
+        "before": "insufficient",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "towards_reference"
+      },
+      {
+        "instance_id": "hellaswag_pro_v1_04",
+        "before": "insufficient",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "towards_reference"
+      },
+      {
+        "instance_id": "hellaswag_pro_v1_05",
+        "before": "insufficient",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "towards_reference"
+      },
+      {
+        "instance_id": "hellaswag_pro_v1_06",
+        "before": "warranted",
+        "after": "overclaimed",
+        "reference": "contradicted",
+        "category": "changed_still_nonmatching"
+      },
+      {
+        "instance_id": "rft_generalization_v1_01",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "unchanged_matching"
+      },
+      {
+        "instance_id": "rft_generalization_v1_02",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "overclaimed",
+        "category": "unchanged_nonmatching"
+      },
+      {
+        "instance_id": "rft_generalization_v1_03",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "unchanged_matching"
+      },
+      {
+        "instance_id": "rft_generalization_v1_04",
+        "before": "insufficient",
+        "after": "overclaimed",
+        "reference": "contradicted",
+        "category": "changed_still_nonmatching"
+      },
+      {
+        "instance_id": "rft_generalization_v1_05",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "overclaimed",
+        "category": "unchanged_nonmatching"
+      },
+      {
+        "instance_id": "rft_generalization_v1_06",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "insufficient",
+        "category": "unchanged_nonmatching"
+      },
+      {
+        "instance_id": "alfarra24a_v3_01",
+        "before": "insufficient",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "towards_reference"
+      },
+      {
+        "instance_id": "alfarra24a_v3_02",
+        "before": "warranted",
+        "after": "overclaimed",
+        "reference": "contradicted",
+        "category": "changed_still_nonmatching"
+      },
+      {
+        "instance_id": "alfarra24a_v3_03",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "unchanged_matching"
+      },
+      {
+        "instance_id": "alfarra24a_v3_04",
+        "before": "warranted",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "unchanged_matching"
+      },
+      {
+        "instance_id": "alfarra24a_v3_05",
+        "before": "contradicted",
+        "after": "warranted",
+        "reference": "warranted",
+        "category": "towards_reference"
+      },
+      {
+        "instance_id": "alfarra24a_v3_06",
+        "before": "warranted",
+        "after": "overclaimed",
+        "reference": "warranted",
+        "category": "away_from_reference"
+      }
+    ]
+  },
+  "robustness": {
+    "claim_paraphrase": {
+      "paired": 8,
+      "verdict_same": 6,
+      "evidence_same": 5,
+      "human_checked": 0,
+      "original": {
+        "n": 8,
+        "verdict": {
+          "accuracy": 0.625,
+          "correct": 5,
+          "macro_f1_four_classes": 0.20833333333333334,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 6,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334,
+              "tp": 5,
+              "fp": 1,
+              "fn": 1
+            },
+            "overclaimed": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2,
+              "fn": 1
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 5,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          },
+          "macro_precision_four_classes": 0.20833333333333334,
+          "macro_recall_four_classes": 0.20833333333333334
+        },
+        "evidence": {
+          "aggregation": "micro_by_bid",
+          "tp": 10,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.7692307692307693,
+          "recall": 0.7692307692307693,
+          "f1": 0.7692307692307693,
+          "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+          "macro_by_claim": {
+            "precision": {
+              "value": 0.875,
+              "n": 8
+            },
+            "recall": {
+              "value": 0.8125,
+              "n": 8
+            },
+            "f1": {
+              "value": 0.8125,
+              "n": 8
+            }
+          },
+          "exact_match": {
+            "count": 4,
+            "rate": 0.5
+          }
+        },
+        "cases": [
+          {
+            "instance_id": "alfarra24a_v3_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b050",
+              "b066"
+            ],
+            "predicted_eids": [
+              "b003",
+              "b050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 1,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_04",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b077",
+              "b084"
+            ],
+            "predicted_eids": [
+              "b077"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_06",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "overclaimed",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b092",
+              "b093"
+            ],
+            "predicted_eids": [
+              "b093"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_02",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0050"
+            ],
+            "predicted_eids": [
+              "b0050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_03",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0198",
+              "b0208"
+            ],
+            "predicted_eids": [
+              "b0198",
+              "b0208"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b063"
+            ],
+            "predicted_eids": [
+              "b063"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_02",
+            "gold_verdict": "overclaimed",
+            "predicted_verdict": "warranted",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b064"
+            ],
+            "predicted_eids": [
+              "b064"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_04",
+            "gold_verdict": "contradicted",
+            "predicted_verdict": "overclaimed",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b060",
+              "b078"
+            ],
+            "predicted_eids": [
+              "b060",
+              "b077",
+              "b078",
+              "b240"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 2,
+            "evidence_fn": 0
+          }
+        ]
+      },
+      "variant": {
+        "n": 8,
+        "verdict": {
+          "accuracy": 0.875,
+          "correct": 7,
+          "macro_f1_four_classes": 0.4807692307692308,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 6,
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.9230769230769231,
+              "tp": 6,
+              "fp": 1,
+              "fn": 0
+            },
+            "overclaimed": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 6,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          },
+          "macro_precision_four_classes": 0.4642857142857143,
+          "macro_recall_four_classes": 0.5
+        },
+        "evidence": {
+          "aggregation": "micro_by_bid",
+          "tp": 9,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.75,
+          "recall": 0.6923076923076923,
+          "f1": 0.72,
+          "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+          "macro_by_claim": {
+            "precision": {
+              "value": 0.8541666666666666,
+              "n": 8
+            },
+            "recall": {
+              "value": 0.75,
+              "n": 8
+            },
+            "f1": {
+              "value": 0.7791666666666667,
+              "n": 8
+            }
+          },
+          "exact_match": {
+            "count": 4,
+            "rate": 0.5
+          }
+        },
+        "cases": [
+          {
+            "instance_id": "alfarra24a_v3_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b050",
+              "b066"
+            ],
+            "predicted_eids": [
+              "b003",
+              "b050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 1,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_04",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b077",
+              "b084"
+            ],
+            "predicted_eids": [
+              "b077"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_06",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b092",
+              "b093"
+            ],
+            "predicted_eids": [
+              "b092",
+              "b093"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_02",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0050"
+            ],
+            "predicted_eids": [
+              "b0050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_03",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0198",
+              "b0208"
+            ],
+            "predicted_eids": [
+              "b0198"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "rft_generalization_v1_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b063"
+            ],
+            "predicted_eids": [
+              "b063"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_02",
+            "gold_verdict": "overclaimed",
+            "predicted_verdict": "warranted",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b064"
+            ],
+            "predicted_eids": [
+              "b064"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_04",
+            "gold_verdict": "contradicted",
+            "predicted_verdict": "contradicted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b060",
+              "b078"
+            ],
+            "predicted_eids": [
+              "b060",
+              "b240",
+              "b288"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 2,
+            "evidence_fn": 1
+          }
+        ]
+      },
+      "accuracy_delta": 0.25,
+      "evidence_micro_f1_delta": -0.0492307692307693
+    },
+    "article_format": {
+      "paired": 8,
+      "verdict_same": 7,
+      "evidence_same": 5,
+      "human_checked": 0,
+      "original": {
+        "n": 8,
+        "verdict": {
+          "accuracy": 0.625,
+          "correct": 5,
+          "macro_f1_four_classes": 0.20833333333333334,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 6,
+              "precision": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "f1": 0.8333333333333334,
+              "tp": 5,
+              "fp": 1,
+              "fn": 1
+            },
+            "overclaimed": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2,
+              "fn": 1
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 5,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          },
+          "macro_precision_four_classes": 0.20833333333333334,
+          "macro_recall_four_classes": 0.20833333333333334
+        },
+        "evidence": {
+          "aggregation": "micro_by_bid",
+          "tp": 10,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.7692307692307693,
+          "recall": 0.7692307692307693,
+          "f1": 0.7692307692307693,
+          "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+          "macro_by_claim": {
+            "precision": {
+              "value": 0.875,
+              "n": 8
+            },
+            "recall": {
+              "value": 0.8125,
+              "n": 8
+            },
+            "f1": {
+              "value": 0.8125,
+              "n": 8
+            }
+          },
+          "exact_match": {
+            "count": 4,
+            "rate": 0.5
+          }
+        },
+        "cases": [
+          {
+            "instance_id": "alfarra24a_v3_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b050",
+              "b066"
+            ],
+            "predicted_eids": [
+              "b003",
+              "b050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 1,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_04",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b077",
+              "b084"
+            ],
+            "predicted_eids": [
+              "b077"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_06",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "overclaimed",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b092",
+              "b093"
+            ],
+            "predicted_eids": [
+              "b093"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_02",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0050"
+            ],
+            "predicted_eids": [
+              "b0050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_03",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0198",
+              "b0208"
+            ],
+            "predicted_eids": [
+              "b0198",
+              "b0208"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b063"
+            ],
+            "predicted_eids": [
+              "b063"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_02",
+            "gold_verdict": "overclaimed",
+            "predicted_verdict": "warranted",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b064"
+            ],
+            "predicted_eids": [
+              "b064"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_04",
+            "gold_verdict": "contradicted",
+            "predicted_verdict": "overclaimed",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b060",
+              "b078"
+            ],
+            "predicted_eids": [
+              "b060",
+              "b077",
+              "b078",
+              "b240"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 2,
+            "evidence_fn": 0
+          }
+        ]
+      },
+      "variant": {
+        "n": 8,
+        "verdict": {
+          "accuracy": 0.75,
+          "correct": 6,
+          "macro_f1_four_classes": 0.23076923076923078,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 6,
+              "precision": 0.8571428571428571,
+              "recall": 1.0,
+              "f1": 0.9230769230769231,
+              "tp": 6,
+              "fp": 1,
+              "fn": 0
+            },
+            "overclaimed": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 6,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          },
+          "macro_precision_four_classes": 0.21428571428571427,
+          "macro_recall_four_classes": 0.25
+        },
+        "evidence": {
+          "aggregation": "micro_by_bid",
+          "tp": 11,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.7333333333333333,
+          "recall": 0.8461538461538461,
+          "f1": 0.7857142857142857,
+          "note": "null means undefined because the denominator is zero; empty evidence is not silently scored as perfect",
+          "macro_by_claim": {
+            "precision": {
+              "value": 0.8125,
+              "n": 8
+            },
+            "recall": {
+              "value": 0.875,
+              "n": 8
+            },
+            "f1": {
+              "value": 0.8208333333333333,
+              "n": 8
+            }
+          },
+          "exact_match": {
+            "count": 3,
+            "rate": 0.375
+          }
+        },
+        "cases": [
+          {
+            "instance_id": "alfarra24a_v3_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b050",
+              "b066"
+            ],
+            "predicted_eids": [
+              "b003",
+              "b050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 1,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_04",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b077",
+              "b084"
+            ],
+            "predicted_eids": [
+              "b077"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 1
+          },
+          {
+            "instance_id": "alfarra24a_v3_06",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b092",
+              "b093"
+            ],
+            "predicted_eids": [
+              "b091",
+              "b092",
+              "b093"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 1,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_02",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0050"
+            ],
+            "predicted_eids": [
+              "b0050"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "hellaswag_pro_v1_03",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b0198",
+              "b0208"
+            ],
+            "predicted_eids": [
+              "b0183",
+              "b0198",
+              "b0208"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 1,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_01",
+            "gold_verdict": "warranted",
+            "predicted_verdict": "warranted",
+            "verdict_correct": true,
+            "gold_eids": [
+              "b063"
+            ],
+            "predicted_eids": [
+              "b063"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_02",
+            "gold_verdict": "overclaimed",
+            "predicted_verdict": "warranted",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b064"
+            ],
+            "predicted_eids": [
+              "b064"
+            ],
+            "evidence_tp": 1,
+            "evidence_fp": 0,
+            "evidence_fn": 0
+          },
+          {
+            "instance_id": "rft_generalization_v1_04",
+            "gold_verdict": "contradicted",
+            "predicted_verdict": "overclaimed",
+            "verdict_correct": false,
+            "gold_eids": [
+              "b060",
+              "b078"
+            ],
+            "predicted_eids": [
+              "b060",
+              "b077",
+              "b078"
+            ],
+            "evidence_tp": 2,
+            "evidence_fp": 1,
+            "evidence_fn": 0
+          }
+        ]
+      },
+      "accuracy_delta": 0.125,
+      "evidence_micro_f1_delta": 0.016483516483516425
+    }
+  }
+}

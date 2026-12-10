@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from scripts.final_analysis import evidence_overlap, transitions
+from scripts.final_analysis import evidence_overlap, final_scores, transitions
 from scripts.run_robustness import validate_variants
 
 
@@ -13,6 +13,26 @@ class FinalSubmissionTests(unittest.TestCase):
                              {'a': 'contradicted'})
         self.assertEqual(result['categories']['changed_still_nonmatching'], 1)
         self.assertEqual(result['categories']['towards_reference'], 0)
+
+    def test_final_scores_distinguish_empty_overlap_from_exact_match(self):
+        predictions = {
+            'a': {'verdict': 'insufficient', 'predicted_eids': []},
+            'b': {'verdict': 'warranted', 'predicted_eids': ['b1']},
+        }
+        gold = {
+            key: {'method': 'final', 'review_status': 'agreed', 'verdict': row['verdict'], 'supporting_eids': bids}
+            for (key, row), bids in zip(predictions.items(), ([], ['b2']))
+        }
+        report = final_scores(predictions, gold)
+        self.assertEqual(report['verdict']['macro_precision_four_classes'], .5)
+        self.assertEqual(report['verdict']['macro_recall_four_classes'], .5)
+        evidence = report['evidence']
+        self.assertEqual(evidence['f1'], 0)
+        self.assertEqual(evidence['macro_by_claim']['f1'], {'value': 0, 'n': 1})
+        self.assertEqual(evidence['exact_match'], {'count': 1, 'rate': .5})
+        empty_case = final_scores({'a': predictions['a']}, {'a': gold['a']})['evidence']
+        self.assertIsNone(empty_case['f1'])
+        self.assertEqual(empty_case['macro_by_claim']['f1'], {'value': None, 'n': 0})
 
     def test_ai_review_does_not_allow_modified_article_values(self):
         base = {'paper_id': 'P', 'blocks': [{'bid': 'b', 'text': '82.1% accuracy'}]}
