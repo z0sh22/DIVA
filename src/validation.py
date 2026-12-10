@@ -53,3 +53,29 @@ def prediction_from_model(response, instance_id, blocks):
     prediction = {"instance_id": instance_id, **response}
     validate_prediction(prediction, instance_id, {block["bid"] for block in blocks})
     return prediction
+
+_ANNOTATION = Draft202012Validator(json.loads((_SCHEMAS / 'student_annotation.schema.json').read_text(encoding='utf-8')))
+_REVIEW = Draft202012Validator(json.loads((_SCHEMAS / 'review.schema.json').read_text(encoding='utf-8')))
+
+
+def validate_annotation(record, instance_id, allowed_bids):
+    _validate(_ANNOTATION, record)
+    if record['instance_id'] != instance_id:
+        raise ValueError('annotation instance_id mismatch')
+    if not math.isfinite(record['human_minutes']):
+        raise ValueError('human_minutes must be finite')
+    require_text(record['rationale'], 'rationale')
+    if set(record['supporting_eids']) - allowed_bids:
+        raise ValueError('unknown supporting_eids')
+    if record['verdict'] != 'insufficient' and not record['supporting_eids']:
+        raise ValueError('verdict requires evidence')
+    if record['method'] == 'final' and (not record['reviewer_id'] or record['reviewer_id'] == record['annotator_id'] or record['review_status'] not in {'agreed', 'resolved'}):
+        raise ValueError('final annotation requires an independent reviewer and resolved status')
+
+
+def validate_review(record, instance_id, allowed_bids):
+    _validate(_REVIEW, record)
+    if record['instance_id'] != instance_id or record['author_id'] == record['reviewer_id']:
+        raise ValueError('review must match instance and use independent reviewer')
+    if set(record.get('suggested_eids', [])) - allowed_bids:
+        raise ValueError('unknown suggested_eids')
