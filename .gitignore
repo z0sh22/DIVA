@@ -237,6 +237,9 @@ outputs/*.json
 outputs/*.jsonl
 outputs/*.pdf
 /outputs/experiments/
+/outputs/restored/
+/outputs/reproduced/
 /data/papers/*.json
 /data/robustness/papers/*.json
 /reference/
+/_local_archive/

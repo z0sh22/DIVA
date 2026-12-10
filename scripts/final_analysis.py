@@ -18,7 +18,7 @@ from src.validation import validate_prediction
 
 INPUTS = Path('data/submission/inputs.jsonl')
 DRAFT = Path('reference/table_annotations_DRAFT_NOT_GOLD.jsonl')
-AUDIT = Path('DIVA_ai_audit_18_claims.csv')
+AUDIT = Path('reports/audit/DIVA_ai_audit_18_claims.csv')
 
 
 def mean_or_none(values):
