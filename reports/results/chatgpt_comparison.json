@@ -1,0 +1,250 @@
+{
+  "protocol": "Non-blind ChatGPT, separate from the Gemini experiment; draft comparison only",
+  "archives_sha256": {
+    "DIVA_Kamila_LLM.zip": "271cbe053dc64e9bf2b6d75677cc8f0537b4ab8861eaaa5e742e92b967a6d15d",
+    "DIVA_Dasha_LLM.zip": "d7b6c37975c6e33c457bcf6e4bb931ad8aa12d07708d15b20d9689992627f722",
+    "DIVA_Ksyusha_LLM.zip": "d3a0c0166d78747ac45ef98ce06aa9dee67397b357ec909fdb7e05a4e5e44826"
+  },
+  "pairs": 17,
+  "matching": 16,
+  "by_paper": {
+    "hellaswag_pro": {
+      "pairs": 6,
+      "matching": 5
+    },
+    "rft_generalization": {
+      "pairs": 6,
+      "matching": 6
+    },
+    "alfarra24a": {
+      "pairs": 5,
+      "matching": 5
+    }
+  },
+  "draft_distribution": {
+    "warranted": 10,
+    "contradicted": 4,
+    "overclaimed": 2,
+    "insufficient": 1
+  },
+  "chatgpt_distribution": {
+    "warranted": 11,
+    "contradicted": 3,
+    "overclaimed": 2,
+    "insufficient": 1
+  },
+  "excluded_archive_ids": [
+    "alfarra24a_02",
+    "alfarra24a_04",
+    "alfarra24a_05"
+  ],
+  "unpaired_project_ids": [
+    "alfarra24a_v3_03"
+  ],
+  "cases": [
+    {
+      "instance_id": "hellaswag_pro_v1_01",
+      "archive_instance_id": "hellaswag_pro_v1_01",
+      "paper_id": "hellaswag_pro",
+      "archive_claim": "Добавление отрицания и изменение сценария оказались двумя самыми трудными типами изменений. Почти у всех моделей на них пришлось больше половины падения точности.Добавление отрицания и уточнение сценария оказались двумя самыми трудными типами изменений. Вместе они дали больше половины падения точности почти у всех проверенных моделей.",
+      "project_claim": "Добавление отрицания и изменение сценария оказались двумя самыми трудными типами изменений. Почти у всех моделей на них пришлось больше половины падения точности.Добавление отрицания и уточнение сценария оказались двумя самыми трудными типами изменений. Вместе они дали больше половины падения точности почти у всех проверенных моделей.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Kamila_LLM.zip"
+    },
+    {
+      "instance_id": "hellaswag_pro_v1_02",
+      "archive_instance_id": "hellaswag_pro_v1_02",
+      "paper_id": "hellaswag_pro",
+      "archive_claim": "мы создали китайский набор на основе широко используемого теста HellaSwag\n(Zellers et al., 2019). Он содержит 12 000 вопросов",
+      "project_claim": "мы создали китайский набор на основе широко используемого теста HellaSwag\n(Zellers et al., 2019). Он содержит 12 000 вопросов",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Kamila_LLM.zip"
+    },
+    {
+      "instance_id": "hellaswag_pro_v1_03",
+      "archive_instance_id": "hellaswag_pro_v1_03",
+      "paper_id": "hellaswag_pro",
+      "archive_claim": "Точность GPT‑4o и Claude‑3.5 на исходных вопросах — 90,00% и 90,24%",
+      "project_claim": "Точность GPT‑4o и Claude‑3.5 на исходных вопросах — 90,00% и 90,24%",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Kamila_LLM.zip"
+    },
+    {
+      "instance_id": "hellaswag_pro_v1_04",
+      "archive_instance_id": "hellaswag_pro_v1_04",
+      "paper_id": "hellaswag_pro",
+      "archive_claim": "При прямой подаче вопросов дообученная на инструкциях Qwen2.5‑72B набрала 80% на заданиях по восстановлению порядка предложений",
+      "project_claim": "При прямой подаче вопросов дообученная на инструкциях Qwen2.5‑72B набрала 80% на заданиях по восстановлению порядка предложений",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "contradicted",
+      "same_verdict": false,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Kamila_LLM.zip"
+    },
+    {
+      "instance_id": "hellaswag_pro_v1_05",
+      "archive_instance_id": "hellaswag_pro_v1_05",
+      "paper_id": "hellaswag_pro",
+      "archive_claim": "Chinese HellaSwag создавали в два этапа. Сначала сгенерировали задания, затем усложнили часть примеров, заменив слишком очевидные неправильные ответы.",
+      "project_claim": "Chinese HellaSwag создавали в два этапа. Сначала сгенерировали задания, затем усложнили часть примеров, заменив слишком очевидные неправильные ответы.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Kamila_LLM.zip"
+    },
+    {
+      "instance_id": "hellaswag_pro_v1_06",
+      "archive_instance_id": "hellaswag_pro_v1_06",
+      "paper_id": "hellaswag_pro",
+      "archive_claim": "На китайской части HellaSwag-Pro англоязычные модели получили 28,69% при стратегии перевода EN‑XLT с тремя примерами и 41,69% при прямом запросе.",
+      "project_claim": "На китайской части HellaSwag-Pro англоязычные модели получили 28,69% при стратегии перевода EN‑XLT с тремя примерами и 41,69% при прямом запросе.",
+      "chatgpt_verdict": "contradicted",
+      "draft_verdict": "contradicted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Kamila_LLM.zip"
+    },
+    {
+      "instance_id": "rft_generalization_v1_01",
+      "archive_instance_id": "rft_generalization_v1_01",
+      "paper_id": "rft_generalization",
+      "archive_claim": "Reinforcement fine-tuning of Qwen2.5-7B-Instruct on easy WebShop tasks improves its performance on hard WebShop tasks by 60.1 points.",
+      "project_claim": "Reinforcement fine-tuning of Qwen2.5-7B-Instruct on easy WebShop tasks improves its performance on hard WebShop tasks by 60.1 points.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Dasha_LLM.zip"
+    },
+    {
+      "instance_id": "rft_generalization_v1_02",
+      "archive_instance_id": "rft_generalization_v1_02",
+      "paper_id": "rft_generalization",
+      "archive_claim": "In most cases, training on easy first, followed by hard, achieves the best results.",
+      "project_claim": "In most cases, training on easy first, followed by hard, achieves the best results.",
+      "chatgpt_verdict": "overclaimed",
+      "draft_verdict": "overclaimed",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Dasha_LLM.zip"
+    },
+    {
+      "instance_id": "rft_generalization_v1_03",
+      "archive_instance_id": "rft_generalization_v1_03",
+      "paper_id": "rft_generalization",
+      "archive_claim": "Reinforcement fine-tuning of Qwen2.5-3B-Instruct on easy BabyAI tasks reduces both the average number of interaction turns and the average trajectory length in tokens.",
+      "project_claim": "Reinforcement fine-tuning of Qwen2.5-3B-Instruct on easy BabyAI tasks reduces both the average number of interaction turns and the average trajectory length in tokens.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Dasha_LLM.zip"
+    },
+    {
+      "instance_id": "rft_generalization_v1_04",
+      "archive_instance_id": "rft_generalization_v1_04",
+      "paper_id": "rft_generalization",
+      "archive_claim": "Reinforcement fine-tuning of Qwen2.5-7B-Instruct in any single environment improves its average performance across unseen environments.",
+      "project_claim": "Reinforcement fine-tuning of Qwen2.5-7B-Instruct in any single environment improves its average performance across unseen environments.",
+      "chatgpt_verdict": "contradicted",
+      "draft_verdict": "contradicted",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Dasha_LLM.zip"
+    },
+    {
+      "instance_id": "rft_generalization_v1_05",
+      "archive_instance_id": "rft_generalization_v1_05",
+      "paper_id": "rft_generalization",
+      "archive_claim": "Sequential reinforcement fine-tuning provides LLM agents with stable resistance to forgetting across different environments.",
+      "project_claim": "Sequential reinforcement fine-tuning provides LLM agents with stable resistance to forgetting across different environments.",
+      "chatgpt_verdict": "overclaimed",
+      "draft_verdict": "overclaimed",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Dasha_LLM.zip"
+    },
+    {
+      "instance_id": "rft_generalization_v1_06",
+      "archive_instance_id": "rft_generalization_v1_06",
+      "paper_id": "rft_generalization",
+      "archive_claim": "Sequential reinforcement fine-tuning preserves undesirable behaviors learned by LLM agents during earlier training stages.",
+      "project_claim": "Sequential reinforcement fine-tuning preserves undesirable behaviors learned by LLM agents during earlier training stages.",
+      "chatgpt_verdict": "insufficient",
+      "draft_verdict": "insufficient",
+      "same_verdict": true,
+      "alignment": "exact_text",
+      "archive_name": "DIVA_Dasha_LLM.zip"
+    },
+    {
+      "instance_id": "alfarra24a_v3_01",
+      "archive_instance_id": "alfarra24a_01",
+      "paper_id": "alfarra24a",
+      "archive_claim": "SHOT outperforms SAR under the proposed realistic online evaluation on ImageNet-C.",
+      "project_claim": "In the realistic episodic evaluation on ImageNet-C, SHOT outperforms SAR.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "semantic_pair",
+      "archive_name": "DIVA_Ksyusha_LLM.zip"
+    },
+    {
+      "instance_id": "alfarra24a_v3_02",
+      "archive_instance_id": "alfarra24a_03",
+      "paper_id": "alfarra24a",
+      "archive_claim": "In the realistic episodic evaluation on ImageNet-C, BN, with an average error rate of 66.7%, outperforms SAR by 1.7%.",
+      "project_claim": "In the realistic episodic evaluation on ImageNet-C, BN has an average error rate of 66.7% and outperforms SAR by 1.7%.",
+      "chatgpt_verdict": "contradicted",
+      "draft_verdict": "contradicted",
+      "same_verdict": true,
+      "alignment": "semantic_pair",
+      "archive_name": "DIVA_Ksyusha_LLM.zip"
+    },
+    {
+      "instance_id": "alfarra24a_v3_04",
+      "archive_instance_id": "alfarra24a_06",
+      "paper_id": "alfarra24a",
+      "archive_claim": "With a ViT backbone on ImageNet-C, SAR degrades more than TENT under realistic evaluation.",
+      "project_claim": "When using a ViT backbone on ImageNet-C in the episodic setup, SAR experiences a larger increase in error rate than TENT under realistic evaluation compared with current evaluation.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "semantic_pair",
+      "archive_name": "DIVA_Ksyusha_LLM.zip"
+    },
+    {
+      "instance_id": "alfarra24a_v3_05",
+      "archive_instance_id": "alfarra24a_07",
+      "paper_id": "alfarra24a",
+      "archive_claim": "Under computationally constrained practical TTA on CIFAR10-C, RoTTA performs worse than the non-adapted model.",
+      "project_claim": "Under computationally constrained practical test-time adaptation on CIFAR10-C, RoTTA performs worse than the non-adapted model.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "semantic_pair",
+      "archive_name": "DIVA_Ksyusha_LLM.zip"
+    },
+    {
+      "instance_id": "alfarra24a_v3_06",
+      "archive_instance_id": "alfarra24a_08",
+      "paper_id": "alfarra24a",
+      "archive_claim": "For TENT, the realistic evaluation increases error across all learning rates tested in the ImageNet-C hyperparameter experiment.",
+      "project_claim": "For TENT, realistic episodic evaluation on ImageNet-C increases the average error rate across the four selected corruptions at every tested learning rate.",
+      "chatgpt_verdict": "warranted",
+      "draft_verdict": "warranted",
+      "same_verdict": true,
+      "alignment": "semantic_pair",
+      "archive_name": "DIVA_Ksyusha_LLM.zip"
+    }
+  ]
+}

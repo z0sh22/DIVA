@@ -20,7 +20,17 @@ class RobustnessTests(TestCase):
             formatted = json.loads(Path(variants['0__article_format']['article_path']).read_text())
             self.assertEqual([b['bid'] for b in formatted['blocks']],[b['bid'] for b in doc['blocks']])
             self.assertEqual([b['text'].strip() for b in formatted['blocks']],[b['text'].strip() for b in doc['blocks']])
-            for name, keys in [('original',map(str,range(8))),('variants',variants),('gold',map(str,range(8)))]:
-                write_rows(root/(name+'.jsonl'),[dict(instance_id=k,verdict='warranted',predicted_eids=['b001']) for k in keys])
-            result=score(root/'original.jsonl',root/'variants.jsonl',root/'gold.jsonl',root/'out/manifest.jsonl')
+            for name, keys in [('original',map(str,range(8))),('variants',variants)]:
+                write_rows(root/(name+'.jsonl'),[dict(instance_id=k,verdict='warranted',confidence=.9,
+                            predicted_eids=['b001'],issue_tags=[],rationale_short='Fixture') for k in keys])
+            gold = [dict(instance_id=str(k), method='final', verdict='warranted', supporting_eids=['b001'],
+                         rationale='Fixture', annotator_id='student_a', reviewer_id='student_b',
+                         changes_from_raw=[], review_status='agreed', human_minutes=1) for k in range(8)]
+            write_rows(root/'gold.jsonl',gold)
+            args = root/'original.jsonl',root/'variants.jsonl',root/'gold.jsonl',root/'out/manifest.jsonl'
+            result=score(*args, original_inputs=root/'source.jsonl')
             self.assertEqual(result['article_format']['verdict_same']['fraction'],1)
+            gold[0]['method'] = 'manual'
+            write_rows(root/'gold.jsonl',gold)
+            with self.assertRaisesRegex(ValueError, 'accuracy requires'):
+                score(*args, original_inputs=root/'source.jsonl')

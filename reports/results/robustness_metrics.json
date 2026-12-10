@@ -1,0 +1,98 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "paired_predictions": 16,
+  "planned": 16,
+  "human_checked": 0,
+  "groups": {
+    "claim_paraphrase": {
+      "planned": 8,
+      "paired": 8,
+      "verdict_same": 6,
+      "verdict_stability": 0.75,
+      "evidence_same": 5,
+      "evidence_stability": 0.625,
+      "confidence_changed": 1,
+      "mean_confidence_delta": 0.012499999999999997,
+      "mean_absolute_confidence_delta": 0.012499999999999997,
+      "mean_elapsed_s": 20.36712500000249,
+      "original_paired_api": {
+        "requests": 20,
+        "stage_calls": 17,
+        "errors": {
+          "self_check: response failed prediction validation": 1
+        },
+        "invalid_responses": 1,
+        "invalid_response_rate_per_stage_call": 0.058823529411764705,
+        "responses_with_tokens": 17,
+        "tokens": 446035
+      },
+      "variant_paired_api": {
+        "requests": 17,
+        "stage_calls": 17,
+        "errors": {
+          "verification: response failed prediction validation": 1
+        },
+        "invalid_responses": 1,
+        "invalid_response_rate_per_stage_call": 0.058823529411764705,
+        "responses_with_tokens": 17,
+        "tokens": 418518
+      },
+      "variant_all_api": {
+        "requests": 17,
+        "stage_calls": 17,
+        "errors": {
+          "verification: response failed prediction validation": 1
+        },
+        "invalid_responses": 1,
+        "invalid_response_rate_per_stage_call": 0.058823529411764705,
+        "responses_with_tokens": 17,
+        "tokens": 418518
+      },
+      "paired_token_delta": -27517,
+      "accuracy_before_after": null
+    },
+    "article_format": {
+      "planned": 8,
+      "paired": 8,
+      "verdict_same": 7,
+      "verdict_stability": 0.875,
+      "evidence_same": 5,
+      "evidence_stability": 0.625,
+      "confidence_changed": 1,
+      "mean_confidence_delta": 0.012499999999999997,
+      "mean_absolute_confidence_delta": 0.012499999999999997,
+      "mean_elapsed_s": 21.40824999999859,
+      "original_paired_api": {
+        "requests": 20,
+        "stage_calls": 17,
+        "errors": {
+          "self_check: response failed prediction validation": 1
+        },
+        "invalid_responses": 1,
+        "invalid_response_rate_per_stage_call": 0.058823529411764705,
+        "responses_with_tokens": 17,
+        "tokens": 446035
+      },
+      "variant_paired_api": {
+        "requests": 16,
+        "stage_calls": 16,
+        "errors": {},
+        "invalid_responses": 0,
+        "invalid_response_rate_per_stage_call": 0.0,
+        "responses_with_tokens": 16,
+        "tokens": 431037
+      },
+      "variant_all_api": {
+        "requests": 16,
+        "stage_calls": 16,
+        "errors": {},
+        "invalid_responses": 0,
+        "invalid_response_rate_per_stage_call": 0.0,
+        "responses_with_tokens": 16,
+        "tokens": 431037
+      },
+      "paired_token_delta": -14998,
+      "accuracy_before_after": null
+    }
+  }
+}

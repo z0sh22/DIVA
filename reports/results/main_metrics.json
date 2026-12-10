@@ -1,0 +1,2119 @@
+{
+  "configured_model": "gemini-3.5-flash-lite",
+  "reported_models": [
+    "gemini-3.5-flash-lite"
+  ],
+  "claims": 18,
+  "paired": 18,
+  "operations": {
+    "baseline": {
+      "completed": 18,
+      "coverage": 1.0,
+      "requests": 19,
+      "recorded_failed_calls": 0,
+      "errors": {},
+      "retry_errors": {
+        "TimeoutError": 1
+      },
+      "token_usage": {
+        "prompt_tokens": 306738,
+        "completion_tokens": 2238,
+        "total_tokens": 308976
+      },
+      "calls_with_usage": 18,
+      "mean_elapsed_s": 16.757000000000215,
+      "claims_with_elapsed_time": 18
+    },
+    "agent": {
+      "completed": 18,
+      "coverage": 1.0,
+      "requests": 43,
+      "recorded_failed_calls": 1,
+      "errors": {
+        "self_check: response failed prediction validation": 1
+      },
+      "retry_errors": {
+        "HTTP 503": 3,
+        "HTTP 429": 4
+      },
+      "token_usage": {
+        "prompt_tokens": 1020105,
+        "completion_tokens": 5035,
+        "total_tokens": 1025140
+      },
+      "calls_with_usage": 36,
+      "mean_elapsed_s": 18.156166666665943,
+      "claims_with_elapsed_time": 18
+    }
+  },
+  "prompt_utf8_bytes": {
+    "baseline": {
+      "min": 49914,
+      "max": 49983
+    },
+    "verification": {
+      "min": 2754,
+      "max": 9019
+    },
+    "self_check": {
+      "min": 95160,
+      "max": 195649
+    }
+  },
+  "empty_retrieval_ids": [
+    "hellaswag_pro_v1_01"
+  ],
+  "self_check": {
+    "paired_stages": 18,
+    "verdict_changes": 10,
+    "changed_ids": [
+      "alfarra24a_v3_01",
+      "alfarra24a_v3_02",
+      "alfarra24a_v3_05",
+      "alfarra24a_v3_06",
+      "hellaswag_pro_v1_01",
+      "hellaswag_pro_v1_03",
+      "hellaswag_pro_v1_04",
+      "hellaswag_pro_v1_05",
+      "hellaswag_pro_v1_06",
+      "rft_generalization_v1_04"
+    ],
+    "evidence_changes": 9
+  },
+  "quality": {
+    "draft": {
+      "baseline": {
+        "all": {
+          "n": 18,
+          "verdict": {
+            "accuracy": 0.3888888888888889,
+            "correct": 7,
+            "macro_f1_four_classes": 0.275,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 11,
+                "precision": 0.6666666666666666,
+                "recall": 0.5454545454545454,
+                "f1": 0.6,
+                "tp": 6,
+                "fp": 3,
+                "fn": 5
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "contradicted": {
+                "support": 4,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 4
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 6,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 6,
+                "overclaimed": 0,
+                "contradicted": 1,
+                "insufficient": 4
+              },
+              "overclaimed": {
+                "warranted": 1,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 1,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 2
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        },
+        "alfarra24a": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.6666666666666666,
+            "correct": 4,
+            "macro_f1_four_classes": 0.2222222222222222,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 4,
+                "overclaimed": 0,
+                "contradicted": 1,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 1
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        },
+        "hellaswag_pro": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.3333333333333333,
+            "correct": 2,
+            "macro_f1_four_classes": 0.14285714285714285,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 4,
+                "precision": 0.6666666666666666,
+                "recall": 0.5,
+                "f1": 0.5714285714285714,
+                "tp": 2,
+                "fp": 1,
+                "fn": 2
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 2,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 3,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 2
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 1
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        },
+        "rft_generalization": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.16666666666666666,
+            "correct": 1,
+            "macro_f1_four_classes": 0.125,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 2
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.5,
+                "recall": 0.5,
+                "f1": 0.5,
+                "tp": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 2
+              },
+              "overclaimed": {
+                "warranted": 1,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        }
+      },
+      "agent": {
+        "all": {
+          "n": 18,
+          "verdict": {
+            "accuracy": 0.5555555555555556,
+            "correct": 10,
+            "macro_f1_four_classes": 0.2,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 11,
+                "precision": 0.7142857142857143,
+                "recall": 0.9090909090909091,
+                "f1": 0.8,
+                "tp": 10,
+                "fp": 4,
+                "fn": 1
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 4,
+                "fn": 2
+              },
+              "contradicted": {
+                "support": 4,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 4
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 10,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 1,
+                "overclaimed": 3,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        },
+        "alfarra24a": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.6666666666666666,
+            "correct": 4,
+            "macro_f1_four_classes": 0.2222222222222222,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 5,
+                "precision": 1.0,
+                "recall": 0.8,
+                "f1": 0.8888888888888888,
+                "tp": 4,
+                "fp": 0,
+                "fn": 1
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 4,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        },
+        "hellaswag_pro": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.6666666666666666,
+            "correct": 4,
+            "macro_f1_four_classes": 0.2222222222222222,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 4,
+                "precision": 0.8,
+                "recall": 1.0,
+                "f1": 0.8888888888888888,
+                "tp": 4,
+                "fp": 1,
+                "fn": 0
+              },
+              "overclaimed": {
+                "support": 0,
+                "precision": 0.0,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0
+              },
+              "contradicted": {
+                "support": 2,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2
+              },
+              "insufficient": {
+                "support": 0,
+                "precision": null,
+                "recall": null,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 4,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 1,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 0,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        },
+        "rft_generalization": {
+          "n": 6,
+          "verdict": {
+            "accuracy": 0.3333333333333333,
+            "correct": 2,
+            "macro_f1_four_classes": 0.14285714285714285,
+            "labels": [
+              "warranted",
+              "overclaimed",
+              "contradicted",
+              "insufficient"
+            ],
+            "per_class": {
+              "warranted": {
+                "support": 2,
+                "precision": 0.4,
+                "recall": 1.0,
+                "f1": 0.5714285714285714,
+                "tp": 2,
+                "fp": 3,
+                "fn": 0
+              },
+              "overclaimed": {
+                "support": 2,
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 2
+              },
+              "contradicted": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              },
+              "insufficient": {
+                "support": 1,
+                "precision": null,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 1
+              }
+            },
+            "confusion_matrix": {
+              "warranted": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "overclaimed": {
+                "warranted": 2,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "contradicted": {
+                "warranted": 0,
+                "overclaimed": 1,
+                "contradicted": 0,
+                "insufficient": 0
+              },
+              "insufficient": {
+                "warranted": 1,
+                "overclaimed": 0,
+                "contradicted": 0,
+                "insufficient": 0
+              }
+            }
+          },
+          "evidence": null
+        }
+      },
+      "self_check_agreement": {
+        "n": 18,
+        "verification_matches": 6,
+        "final_matches": 10
+      }
+    }
+  },
+  "raw_sha256": {
+    "llm_raw.jsonl": "1802642c9611b400e89d5adfe57cb4a2a6c1a013a4340aa5e918b7ee3a4736ad",
+    "agent_raw.jsonl": "7ba0590dfd0a2d7f23858bf05a24efaf64f17613cadce3db4047f028f2cd0917"
+  },
+  "human_gold_evidence": null,
+  "audit": {
+    "sha256": "75076e41ef592eaf2e9bd20adeac40e08d3a45cf823db0c5a0aed5d8ca80a380",
+    "status_counts": {
+      "NEEDS_HUMAN_REVIEW": 8,
+      "AI_AUDITED": 10
+    },
+    "verdict_counts": {
+      "warranted": 12,
+      "contradicted": 3,
+      "overclaimed": 2,
+      "insufficient": 1
+    },
+    "draft_disagreements": [
+      "hellaswag_pro_v1_04"
+    ]
+  },
+  "self_check_by_reference": {
+    "draft": {
+      "categories": {
+        "towards_reference": 5,
+        "away_from_reference": 1,
+        "changed_still_nonmatching": 4,
+        "unchanged_matching": 5,
+        "unchanged_nonmatching": 3
+      },
+      "distribution_verification": {
+        "warranted": 11,
+        "overclaimed": 0,
+        "contradicted": 1,
+        "insufficient": 6
+      },
+      "distribution_self_check": {
+        "warranted": 14,
+        "overclaimed": 4,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "cases": [
+        {
+          "instance_id": "hellaswag_pro_v1_01",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_02",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_03",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_04",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_05",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_06",
+          "before": "warranted",
+          "after": "overclaimed",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_01",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_02",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "overclaimed",
+          "category": "unchanged_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_03",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_04",
+          "before": "insufficient",
+          "after": "overclaimed",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_05",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "overclaimed",
+          "category": "unchanged_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_06",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "insufficient",
+          "category": "unchanged_nonmatching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_01",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "alfarra24a_v3_02",
+          "before": "warranted",
+          "after": "overclaimed",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_03",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_04",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_05",
+          "before": "contradicted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "alfarra24a_v3_06",
+          "before": "warranted",
+          "after": "overclaimed",
+          "reference": "warranted",
+          "category": "away_from_reference"
+        }
+      ]
+    },
+    "ai_audit": {
+      "categories": {
+        "towards_reference": 6,
+        "away_from_reference": 1,
+        "changed_still_nonmatching": 3,
+        "unchanged_matching": 5,
+        "unchanged_nonmatching": 3
+      },
+      "distribution_verification": {
+        "warranted": 11,
+        "overclaimed": 0,
+        "contradicted": 1,
+        "insufficient": 6
+      },
+      "distribution_self_check": {
+        "warranted": 14,
+        "overclaimed": 4,
+        "contradicted": 0,
+        "insufficient": 0
+      },
+      "cases": [
+        {
+          "instance_id": "hellaswag_pro_v1_01",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_02",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_03",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_04",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_05",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "hellaswag_pro_v1_06",
+          "before": "warranted",
+          "after": "overclaimed",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_01",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_02",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "overclaimed",
+          "category": "unchanged_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_03",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_04",
+          "before": "insufficient",
+          "after": "overclaimed",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_05",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "overclaimed",
+          "category": "unchanged_nonmatching"
+        },
+        {
+          "instance_id": "rft_generalization_v1_06",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "insufficient",
+          "category": "unchanged_nonmatching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_01",
+          "before": "insufficient",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "alfarra24a_v3_02",
+          "before": "warranted",
+          "after": "overclaimed",
+          "reference": "contradicted",
+          "category": "changed_still_nonmatching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_03",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_04",
+          "before": "warranted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "unchanged_matching"
+        },
+        {
+          "instance_id": "alfarra24a_v3_05",
+          "before": "contradicted",
+          "after": "warranted",
+          "reference": "warranted",
+          "category": "towards_reference"
+        },
+        {
+          "instance_id": "alfarra24a_v3_06",
+          "before": "warranted",
+          "after": "overclaimed",
+          "reference": "warranted",
+          "category": "away_from_reference"
+        }
+      ]
+    }
+  },
+  "ai_audit_agreement": {
+    "baseline": {
+      "all": {
+        "n": 18,
+        "verdict": {
+          "accuracy": 0.4444444444444444,
+          "correct": 8,
+          "macro_f1_four_classes": 0.29166666666666663,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 12,
+              "precision": 0.7777777777777778,
+              "recall": 0.5833333333333334,
+              "f1": 0.6666666666666666,
+              "tp": 7,
+              "fp": 2,
+              "fn": 5
+            },
+            "overclaimed": {
+              "support": 2,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 3
+            },
+            "insufficient": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 6,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 7,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 4
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 2
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 10,
+          "tp": 5,
+          "fp": 8,
+          "fn": 17,
+          "precision": 0.38461538461538464,
+          "recall": 0.22727272727272727,
+          "f1": 0.2857142857142857
+        }
+      },
+      "alfarra24a": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.6666666666666666,
+          "correct": 4,
+          "macro_f1_four_classes": 0.2222222222222222,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "tp": 4,
+              "fp": 0,
+              "fn": 1
+            },
+            "overclaimed": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 4,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 1
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 5,
+          "tp": 3,
+          "fp": 4,
+          "fn": 7,
+          "precision": 0.42857142857142855,
+          "recall": 0.3,
+          "f1": 0.35294117647058826
+        }
+      },
+      "hellaswag_pro": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.5,
+          "correct": 3,
+          "macro_f1_four_classes": 0.1875,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "tp": 3,
+              "fp": 0,
+              "fn": 2
+            },
+            "overclaimed": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 3,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 2
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 1
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.14285714285714285,
+          "f1": 0.2
+        }
+      },
+      "rft_generalization": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.16666666666666666,
+          "correct": 1,
+          "macro_f1_four_classes": 0.125,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2,
+              "fn": 2
+            },
+            "overclaimed": {
+              "support": 2,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5,
+              "tp": 1,
+              "fp": 1,
+              "fn": 1
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 2
+            },
+            "overclaimed": {
+              "warranted": 1,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 2,
+          "tp": 1,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25
+        }
+      }
+    },
+    "verification": {
+      "all": {
+        "n": 18,
+        "verdict": {
+          "accuracy": 0.3333333333333333,
+          "correct": 6,
+          "macro_f1_four_classes": 0.13043478260869565,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 12,
+              "precision": 0.5454545454545454,
+              "recall": 0.5,
+              "f1": 0.5217391304347826,
+              "tp": 6,
+              "fp": 5,
+              "fn": 6
+            },
+            "overclaimed": {
+              "support": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 3
+            },
+            "insufficient": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 6,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 6,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 5
+            },
+            "overclaimed": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 1
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 10,
+          "tp": 7,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.3181818181818182,
+          "f1": 0.4827586206896552
+        }
+      },
+      "alfarra24a": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.5,
+          "correct": 3,
+          "macro_f1_four_classes": 0.16666666666666666,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 5,
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6666666666666666,
+              "tp": 3,
+              "fp": 1,
+              "fn": 2
+            },
+            "overclaimed": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 3,
+              "overclaimed": 0,
+              "contradicted": 1,
+              "insufficient": 1
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        }
+      },
+      "hellaswag_pro": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.16666666666666666,
+          "correct": 1,
+          "macro_f1_four_classes": 0.07142857142857142,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 5,
+              "precision": 0.5,
+              "recall": 0.2,
+              "f1": 0.2857142857142857,
+              "tp": 1,
+              "fp": 1,
+              "fn": 4
+            },
+            "overclaimed": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 4
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25
+        }
+      },
+      "rft_generalization": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.3333333333333333,
+          "correct": 2,
+          "macro_f1_four_classes": 0.14285714285714285,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285714,
+              "tp": 2,
+              "fp": 3,
+              "fn": 0
+            },
+            "overclaimed": {
+              "support": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 2
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 1
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333
+        }
+      }
+    },
+    "agent": {
+      "all": {
+        "n": 18,
+        "verdict": {
+          "accuracy": 0.6111111111111112,
+          "correct": 11,
+          "macro_f1_four_classes": 0.21153846153846154,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 12,
+              "precision": 0.7857142857142857,
+              "recall": 0.9166666666666666,
+              "f1": 0.8461538461538461,
+              "tp": 11,
+              "fp": 3,
+              "fn": 1
+            },
+            "overclaimed": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 2
+            },
+            "contradicted": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 3
+            },
+            "insufficient": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 11,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 3,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 10,
+          "tp": 13,
+          "fp": 6,
+          "fn": 9,
+          "precision": 0.6842105263157895,
+          "recall": 0.5909090909090909,
+          "f1": 0.6341463414634146
+        }
+      },
+      "alfarra24a": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.6666666666666666,
+          "correct": 4,
+          "macro_f1_four_classes": 0.2222222222222222,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "tp": 4,
+              "fp": 0,
+              "fn": 1
+            },
+            "overclaimed": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 2,
+              "fn": 0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 4,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 5,
+          "tp": 6,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.8571428571428571,
+          "recall": 0.6,
+          "f1": 0.7058823529411765
+        }
+      },
+      "hellaswag_pro": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.8333333333333334,
+          "correct": 5,
+          "macro_f1_four_classes": 0.25,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "overclaimed": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 5,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 0,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 3,
+          "tp": 4,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.5714285714285714,
+          "recall": 0.5714285714285714,
+          "f1": 0.5714285714285714
+        }
+      },
+      "rft_generalization": {
+        "n": 6,
+        "verdict": {
+          "accuracy": 0.3333333333333333,
+          "correct": 2,
+          "macro_f1_four_classes": 0.14285714285714285,
+          "labels": [
+            "warranted",
+            "overclaimed",
+            "contradicted",
+            "insufficient"
+          ],
+          "per_class": {
+            "warranted": {
+              "support": 2,
+              "precision": 0.4,
+              "recall": 1.0,
+              "f1": 0.5714285714285714,
+              "tp": 2,
+              "fp": 3,
+              "fn": 0
+            },
+            "overclaimed": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 2
+            },
+            "contradicted": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "insufficient": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "confusion_matrix": {
+            "warranted": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "overclaimed": {
+              "warranted": 2,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "contradicted": {
+              "warranted": 0,
+              "overclaimed": 1,
+              "contradicted": 0,
+              "insufficient": 0
+            },
+            "insufficient": {
+              "warranted": 1,
+              "overclaimed": 0,
+              "contradicted": 0,
+              "insufficient": 0
+            }
+          }
+        },
+        "ai_evidence_proxy": {
+          "n": 2,
+          "tp": 3,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.6,
+          "recall": 0.6,
+          "f1": 0.6
+        }
+      }
+    }
+  },
+  "baseline_text_fraction": {
+    "all": {
+      "min": 0.2465,
+      "max": 0.505
+    },
+    "alfarra24a": {
+      "min": 0.5048,
+      "max": 0.505
+    },
+    "hellaswag_pro": {
+      "min": 0.2465,
+      "max": 0.2486
+    },
+    "rft_generalization": {
+      "min": 0.3389,
+      "max": 0.3395
+    }
+  }
+}

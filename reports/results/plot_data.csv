@@ -1,0 +1,21 @@
+﻿figure,category,series,value
+self_check_distribution,warranted,Verification,11
+self_check_distribution,overclaimed,Verification,0
+self_check_distribution,contradicted,Verification,1
+self_check_distribution,insufficient,Verification,6
+self_check_distribution,warranted,Self-check,14
+self_check_distribution,overclaimed,Self-check,4
+self_check_distribution,contradicted,Self-check,0
+self_check_distribution,insufficient,Self-check,0
+draft_comparison,Verdict agreement,Baseline,0.3888888888888889
+draft_comparison,Macro-F1,Baseline,0.275
+draft_comparison,Verdict agreement,DIVA,0.5555555555555556
+draft_comparison,Macro-F1,DIVA,0.2
+ai_audit_comparison,Verdict agreement,Baseline,0.4444444444444444
+ai_audit_comparison,Macro-F1,Baseline,0.29166666666666663
+ai_audit_comparison,Verdict agreement,DIVA,0.6111111111111112
+ai_audit_comparison,Macro-F1,DIVA,0.21153846153846154
+robustness_stability,Claim paraphrase,Same verdict,0.75
+robustness_stability,Article format,Same verdict,0.875
+robustness_stability,Claim paraphrase,Exact same evidence IDs,0.625
+robustness_stability,Article format,Exact same evidence IDs,0.625

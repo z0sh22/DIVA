@@ -1,0 +1,19 @@
+instance_id,paper_id,pdf_pages,source_bids,source_location,relation
+hellaswag_pro_v1_01,hellaswag_pro,7,b0250 b0253,§4.3 and Figure 5,duplicated paraphrase
+hellaswag_pro_v1_02,hellaswag_pro,2 4,b0050 b0160,Introduction and Table 2,paraphrase
+hellaswag_pro_v1_03,hellaswag_pro,5 6,b0178 b0208,§4.1 OA and Table 4 AVG OA,table-derived claim
+hellaswag_pro_v1_04,hellaswag_pro,34,b0536 b0537,Table 21 Direct Prompt and SO,table-derived claim
+hellaswag_pro_v1_05,hellaswag_pro,3 4,b0081 b0088 b0165,Figure 2 and Difficult Sample Replacement,paraphrase
+hellaswag_pro_v1_06,hellaswag_pro,7 8,b0258 b0266,§4.4 and Table 5,prose and table conflict
+rft_generalization_v1_01,rft_generalization,4,b055,Table 2 WebShop hard,table-derived claim
+rft_generalization_v1_02,rft_generalization,4,b054 b055 b064,§4 curriculum learning and Table 2,comparator under-specified
+rft_generalization_v1_03,rft_generalization,5 17,b076 b585,§4 efficient exploration and Appendix E Figure 8,paraphrase
+rft_generalization_v1_04,rft_generalization,4 5,b060 b077,§5 and Table 3 held-out results,universal wording with counterexample
+rft_generalization_v1_05,rft_generalization,7 16,b286 b289 b528 b530,§6 and Appendix D Table 6,scope has exceptions
+rft_generalization_v1_06,rft_generalization,6 9,b243 b376,§6 experimental setting and Impact Statement,possible risk stated as empirical result
+alfarra24a_v3_01,alfarra24a,5 7,b050 b066,Table 2 and §4.1(v),table-derived claim
+alfarra24a_v3_02,alfarra24a,5 6,b050 b062,Table 2 and §4.1(ii),prose and table conflict
+alfarra24a_v3_03,alfarra24a,14,b165 b166,Appendix B Table 8,table-derived claim
+alfarra24a_v3_04,alfarra24a,8,b077 b084,§4.4 and Table 3 ViT,table-derived claim
+alfarra24a_v3_05,alfarra24a,9,b087 b089,§4.5 and Table 5 Practical TTA,table-derived claim
+alfarra24a_v3_06,alfarra24a,9,b092 b093,§4.6 and Table 6 learning-rate sweep,table-derived claim

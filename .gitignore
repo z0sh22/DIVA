@@ -235,3 +235,8 @@ logs/*.json
 logs/*.jsonl
 outputs/*.json
 outputs/*.jsonl
+outputs/*.pdf
+/outputs/experiments/
+/data/papers/*.json
+/data/robustness/papers/*.json
+/reference/
