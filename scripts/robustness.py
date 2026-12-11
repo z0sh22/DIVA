@@ -9,6 +9,23 @@ from scripts.validate import read_rows, input_index
 from src.validation import validate_annotation, validate_prediction
 
 
+def validate_manifest_review_updates(as_run, current):
+    """Allow later human approval without changing the saved transformations."""
+    if len(as_run) != len(current):
+        raise ValueError('reviewed manifest has different variants')
+    for original, reviewed in zip(as_run, current):
+        if original == reviewed:
+            continue
+        reviewer = reviewed.get('checked_by')
+        approved = dict(original, semantic_equivalence_checked=True, checked_by=reviewer)
+        if (original['transformation'] != 'claim_paraphrase'
+                or original['semantic_equivalence_checked'] is not False
+                or not isinstance(reviewer, str)
+                or reviewed.get('semantic_equivalence_checked') is not True
+                or reviewed != approved):
+            raise ValueError(f'{original["variant_instance_id"]}: reviewed manifest changes more than approval')
+
+
 def write_rows(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(''.join(json.dumps(r, ensure_ascii=False, allow_nan=False)+'\n' for r in rows), encoding='utf-8')
@@ -64,7 +81,11 @@ def prepare(inputs, edits, output, *, provisional_ai=False):
         prepared_papers[path] = ''.join(json.dumps(r, ensure_ascii=False, allow_nan=False) + '\n' for r in rows).encode('utf-8')
     for path, data in prepared_papers.items():
         if path.exists() and path.read_bytes() not in (b'', data):
-            raise ValueError(f'{path}: differs from prepared variant; use a new directory')
+            if path == output / 'manifest.jsonl' and provisional_ai:
+                current = [json.loads(line) for line in path.read_bytes().splitlines() if line.strip()]
+                validate_manifest_review_updates(manifest, current)
+            else:
+                raise ValueError(f'{path}: differs from prepared variant; use a new directory')
     for path, data in prepared_papers.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         if not path.exists() or path.stat().st_size == 0:

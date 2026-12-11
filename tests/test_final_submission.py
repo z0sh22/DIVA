@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from scripts.final_analysis import evidence_overlap, final_scores, transitions
+from scripts.robustness import validate_manifest_review_updates
 from scripts.run_robustness import validate_variants
 
 
@@ -52,6 +53,13 @@ class FinalSubmissionTests(unittest.TestCase):
         formatted['blocks'][0]['text'] = '\n82.1% accuracy\n'
         articles = {'original': base, 'formatted': formatted}
         validate_variants(original, {'original': base}, variants, articles, manifest)
+        reviewed = [dict(row, semantic_equivalence_checked=True) if row['transformation'] == 'claim_paraphrase'
+                    else row.copy() for row in manifest]
+        validate_manifest_review_updates(manifest, reviewed)
+        validate_variants(original, {'original': base}, variants, articles, reviewed)
+        reviewed[0]['equivalence_note'] = 'Different paraphrase provenance'
+        with self.assertRaisesRegex(ValueError, 'changes more than approval'):
+            validate_manifest_review_updates(manifest, reviewed)
         formatted['blocks'][0]['text'] = '\n82.2% accuracy\n'
         with self.assertRaisesRegex(ValueError, 'formatting changes scientific content'):
             validate_variants(original, {'original': base}, variants, articles, manifest)

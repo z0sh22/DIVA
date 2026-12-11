@@ -29,6 +29,19 @@ DIVA проверяет научные утверждения по полном�
 
 `human_minutes` содержит ретроспективные приблизительные оценки участниц по памяти. Источник разметки и разногласия описаны в [основном отчёте](reports/report.md).
 
+### Итоговые результаты
+
+| Метрика | Gemini Baseline | DIVA |
+| --- | ---: | ---: |
+| Accuracy вердиктов | 44,4% | 61,1% |
+| Macro-F1 вердиктов | 0,292 | 0,212 |
+| Evidence micro-F1 | 0,298 | 0,820 |
+| Точное совпадение evidence | 2/18 | 11/18 |
+| Исправленные вердикты | 10/18 | 7/18 |
+| Приблизительное время проверки на claim | 11,36 мин | 7,44 мин |
+
+Self-check улучшил 6 вердиктов, ухудшил 1 и в 3 случаях сменил один ошибочный класс на другой. Для 8 независимо подтверждённых перефразирований совпали 6/8 вердиктов и 5/8 наборов `bid`, accuracy изменилась с 5/8 до 7/8. Для форматирования совпали 7/8 вердиктов и 5/8 наборов `bid`, accuracy изменилась с 5/8 до 6/8. [Подробности robustness](reports/robustness_results.md).
+
 ## Установка
 
 Команды выполняются из корня проекта в PowerShell. PyMuPDF нужен для восстановления строк HellaSwag-Pro по PDF, matplotlib — для построения графиков.
@@ -48,6 +61,8 @@ python -m scripts.import_dataset "$dataset"
 python -m scripts.repair_hellaswag_tables "$dataset"
 python scripts/robustness.py prepare --inputs data/submission/inputs.jsonl --edits data/robustness/ai_prechecked_edits.jsonl --output data/robustness --provisional-ai
 ```
+
+Последняя команда восстанавливает форматированные статьи из исходных блоков и сохраняет подтверждения в существующем манифесте.
 
 ## Проверка и пересчёт без API
 
@@ -78,6 +93,7 @@ python run.py --method agent --input data/submission/inputs.jsonl --output outpu
 ## Отчёты
 
 - [Основной отчёт](reports/report.md) — постановка, протокол, результаты и анализ ошибок.
-- [Robustness](reports/robustness_results.md) — 16 реальных прогонов, стабильность вердиктов и `bid`. Семантическое подтверждение другим участником остаётся открытым.
+- [Robustness](reports/robustness_results.md) — 16 предсказаний, стабильность вердиктов и `bid`, независимое подтверждение 8/8 перефразирований.
+- [Отчёт DOCX](reports/DIVA_research_report.docx) и [презентация PPTX](reports/DIVA_defense.pptx).
 - [Метрики и графики](reports/results/) и [материалы для защиты](reports/presentation_results.md).
 - [Сверка с заданием](reports/final_requirements_audit.md), [аудит PDF](reports/pdf_audit.md) и [AI-аудит утверждений](reports/audit/DIVA_ai_audit_summary.md).

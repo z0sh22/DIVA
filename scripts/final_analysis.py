@@ -7,10 +7,12 @@ import re
 from collections import Counter
 from pathlib import Path
 from statistics import mean
+from zipfile import ZipFile
 
 from scripts.check_submission import check as check_submission
 from scripts.experiment import sha256
 from scripts.io_helpers import input_index, read_rows
+from scripts.robustness import validate_manifest_review_updates
 from scripts.run_robustness import TRANSFORMATIONS, validate_variants
 from scripts.score import LABELS, correction_summary, evaluate, verdict_metrics
 from scripts.summarize_experiment import read_jsonl, index, summarize
@@ -147,9 +149,14 @@ def robustness_report(main_dir, run_dir, variant_dir):
     originals, papers = input_index(INPUTS)
     variants, variant_papers = input_index(variant_dir / 'inputs.jsonl')
     validate_variants(originals, papers, variants, variant_papers, manifest)
+    if config['manifest_sha256'] != sha256(manifest_path.read_bytes()):
+        with ZipFile('logs/DIVA_final_evidence.zip') as archive:
+            as_run = archive.read('data/robustness/manifest.jsonl')
+        if config['manifest_sha256'] != sha256(as_run):
+            raise ValueError('archived robustness manifest differs from run configuration')
+        validate_manifest_review_updates([json.loads(line) for line in as_run.splitlines() if line.strip()], manifest)
     original_path = main_dir / 'agent_raw.jsonl'
     if (config['main_agent_predictions_sha256'] != sha256(original_path.read_bytes())
-            or config['manifest_sha256'] != sha256(manifest_path.read_bytes())
             or config['inputs_sha256'] != sha256((variant_dir / 'inputs.jsonl').read_bytes())
             or config['papers_sha256'] != {p: sha256(Path(p).read_bytes()) for p in variant_papers}):
         raise ValueError('robustness artifacts differ from run configuration')
@@ -303,10 +310,10 @@ def final_reference_report(cases, robust, robust_cases):
     return output
 
 
-def write_table(path, rows):
+def write_table(path, rows, *, lineterminator='\r\n'):
     keys = list(dict.fromkeys(k for row in rows for k in row))
     with path.open('w', encoding='utf-8-sig', newline='') as file:
-        writer = csv.DictWriter(file, fieldnames=keys)
+        writer = csv.DictWriter(file, fieldnames=keys, lineterminator=lineterminator)
         writer.writeheader()
         writer.writerows({k: json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v
                           for k, v in row.items()} for row in rows)
@@ -348,7 +355,7 @@ def plots(output, main, robust):
                  for key, label in (('baseline', 'Baseline'), ('agent', 'DIVA'))], 1.12)
     if robust and robust['paired_predictions']:
         groups = robust['groups']
-        grouped('robustness_stability', 'Robustness on AI-prechecked variants', ('Claim paraphrase', 'Article format'),
+        grouped('robustness_stability', 'Robustness on paired variants', ('Claim paraphrase', 'Article format'),
                 [('Same verdict', [g['verdict_stability'] for g in groups.values()]),
                  ('Exact same evidence IDs', [g['evidence_stability'] for g in groups.values()])], 1.17)
     if data:
@@ -371,8 +378,9 @@ def cli():
         (args.output / 'main_metrics.json').write_text(json.dumps(main, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         write_table(args.output / 'main_cases.csv', cases)
         if robust is not None:
-            (args.output / 'robustness_metrics.json').write_text(json.dumps(robust, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-            write_table(args.output / 'robustness_cases.csv', robust_cases)
+            (args.output / 'robustness_metrics.json').write_text(
+                json.dumps(robust, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+            write_table(args.output / 'robustness_cases.csv', robust_cases, lineterminator='\n')
         if args.final_annotations:
             if robust is not None and (args.robustness_run / 'agent_raw.jsonl').read_bytes() != (args.variants / 'predictions.jsonl').read_bytes():
                 raise ValueError('robustness predictions differ from the original run')

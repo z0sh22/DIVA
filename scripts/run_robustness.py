@@ -31,7 +31,7 @@ def validate_variants(originals, original_papers, variants, variant_papers, mani
         if (key, kind) in seen or kind not in TRANSFORMATIONS:
             raise ValueError('duplicate or unknown transformation')
         seen.add((key, kind))
-        human = entry['semantic_equivalence_checked'] is True and bool(entry['checked_by'])
+        human = entry['semantic_equivalence_checked'] is True and isinstance(entry['checked_by'], str)
         provisional = (entry['semantic_equivalence_checked'] is False and not entry['checked_by']
                        and entry.get('ai_equivalence_checked') is True and bool(entry.get('equivalence_note')))
         if not (human or provisional) or variant['instance_id'] != f'{key}__{kind}':

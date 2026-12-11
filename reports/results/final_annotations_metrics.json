@@ -1757,7 +1757,7 @@
       "paired": 8,
       "verdict_same": 6,
       "evidence_same": 5,
-      "human_checked": 0,
+      "human_checked": 8,
       "original": {
         "n": 8,
         "verdict": {

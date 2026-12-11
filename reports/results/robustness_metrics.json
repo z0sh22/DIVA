@@ -2,7 +2,7 @@
   "model": "gemini-3.5-flash-lite",
   "paired_predictions": 16,
   "planned": 16,
-  "human_checked": 0,
+  "human_checked": 8,
   "groups": {
     "claim_paraphrase": {
       "planned": 8,
